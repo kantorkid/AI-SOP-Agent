@@ -12,7 +12,7 @@
 
 AI SOP Agent is a Claude-powered web tool that generates complete, audit-ready Standard Operating Procedure documents for AI systems in seconds. Input your system details, select compliance frameworks, and receive a professionally formatted SOP with numbered procedure steps, RACI matrices, evidence requirements, and regulatory citations — ready to hand directly to a compliance team or auditor.
 
-Built by an AI GRC practitioner with a provisional patent in adversarial machine learning. Every generated SOP reflects real governance methodology, not generic templates.
+Built by an AI GRC practitioner with a provisional patent in adversarial machine learning. Generated SOPs are drafts: have a qualified reviewer check them, citations included, before use.
 
 ---
 
@@ -61,7 +61,7 @@ For any AI system you can generate:
 3. **Select SOP types** — choose one or multiple procedure types
 4. **Select frameworks** — choose applicable compliance frameworks
 5. **Add context** — known risks or specific requirements
-6. **Generate** — Claude streams a complete audit-ready SOP in real time
+6. **Generate** — Claude drafts the full SOP
 7. **Download** — export as markdown file named for your system
 
 ---
@@ -145,16 +145,15 @@ compliance mapping, escalation triggers, and sign-off section]
 ## Technical Details
 
 - **Frontend:** Vanilla HTML/CSS/JavaScript — no framework dependencies
-- **AI Backend:** Anthropic Claude Sonnet 4 via API
-- **Streaming:** Real-time token streaming for immediate output
+- **AI Backend:** Anthropic Claude Sonnet 5.5, called through a Cloudflare Worker so the API key never reaches the browser
 - **Export:** Client-side markdown download with auto-generated filename
-- **Dependencies:** None — single file, runs anywhere
+- **Dependencies:** No front-end dependencies. Generation needs the hosted Worker or your own proxy (set `API_URL` in the HTML)
 
 ---
 
 ## Related Projects
 
-- **[AI-Bias-Assessment-NIST-RMF](https://github.com/kantorkid/AI-Bias-Assessment-NIST-RMF)** — Practical AI bias assessment using NIST AI RMF with adversarial ML testing, LIME explainability, and fairness mitigation
+- **[AI Governance & Technical Auditing Framework](https://github.com/kantorkid/AI-Governance-Technical-Auditing-Framework)** — Practical AI bias assessment using NIST AI RMF with adversarial ML testing, LIME explainability, and fairness mitigation
 
 ---
 
@@ -174,7 +173,7 @@ This tool reflects real AI GRC methodology developed through original adversaria
 
 ## License
 
-MIT License — free to use, modify, and distribute with attribution.
+[MIT](LICENSE)
 
 ---
 
